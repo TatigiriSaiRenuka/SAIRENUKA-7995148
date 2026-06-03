@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<!-- Exercise 1.1: Basic HTML page with Bootstrap 5 via CDN -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse — Bootstrap 5 Exercises</title>
+
+  <!-- Exercise 1.1: Bootstrap 5 CSS via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Exercise 17.1: Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <!-- Custom stylesheet (Exercise 1.2 equivalent: local file linked) -->
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+
+  <!-- ================================================================
+       EXERCISE 10.1: Responsive Navbar with logo, links, search form
+       EXERCISE 6: d-flex, flex-column, flex-md-row
+       ================================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-tp fixed-top">
+    <div class="container">
+      <!-- Brand / Logo -->
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-lightning-charge-fill me-1"></i>TechPulse
+      </a>
+
+      <!-- Toggler for mobile -->
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false">
+        <i class="bi bi-list text-light fs-4"></i>
+      </button>
+
+      <!-- Exercise 6: d-flex flex-column flex-md-row for responsive nav -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto d-flex flex-column flex-md-row gap-md-1">
+          <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#grid">Grid</a></li>
+          <li class="nav-item"><a class="nav-link" href="#typography">Type</a></li>
+          <li class="nav-item"><a class="nav-link" href="#forms">Forms</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cards">Cards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plugins">Plugins</a></li>
+        </ul>
+        <!-- Search form in navbar (Exercise 10.1) -->
+        <form class="d-flex gap-2" role="search">
+          <input class="form-control form-control-sm" type="search" placeholder="Search…" />
+          <button class="btn btn-sm" style="background:var(--tp-accent);color:#000;font-weight:600;" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       HERO — setup overview
+       ================================================================ -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="hero-eyebrow">Bootstrap 5 · All 19 Exercises</p>
+          <h1 class="hero-title mb-4">
+            Every component.<br><span>One page.</span>
+          </h1>
+          <p class="lead" style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.9rem;">
+            A complete reference page covering grid, flexbox, typography,<br>
+            forms, cards, plugins, utilities and Sass customisation.
+          </p>
+          <div class="d-flex gap-3 mt-4 flex-wrap">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#welcomeModal">
+              <i class="bi bi-play-fill me-1"></i> Quick Start Modal
+            </button>
+            <a href="#grid" class="btn btn-outline-light">Explore Exercises</a>
+          </div>
+        </div>
+
+        <!-- Exercise 2.1: File structure note -->
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="ex-section mt-0" style="font-family:var(--font-mono); font-size:0.78rem; line-height:2;">
+            <span class="ex-label">Exercise 2.1 — Bootstrap Directory Structure</span>
+            <div style="color:var(--tp-muted);">
+              📁 bootstrap/<br>
+              &nbsp;&nbsp;📁 <span style="color:var(--tp-accent)">css/</span> &nbsp;→ bootstrap.min.css, bootstrap.css<br>
+              &nbsp;&nbsp;📁 <span style="color:var(--tp-green)">js/</span> &nbsp;&nbsp;→ bootstrap.bundle.min.js (includes Popper)<br>
+              &nbsp;&nbsp;📁 <span style="color:var(--tp-amber)">icons/</span> → bootstrap-icons.css + SVG fonts<br>
+              &nbsp;&nbsp;📄 package.json<br>
+              &nbsp;&nbsp;📄 _variables.scss &nbsp;→ Sass customization
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container py-5" style="padding-top:2rem !important;">
+
+    <!-- ================================================================
+         EXERCISES 3 & 4: Grid Layout
+         ================================================================ -->
+    <section id="grid" class="ex-section">
+      <span class="ex-label">Exercises 3 & 4 — Grid Layout</span>
+      <h2 class="section-title">Responsive Grid</h2>
+      <p class="section-sub">container · row · col-* · alignment · reordering</p>
+
+      <!-- Exercise 3.1: 3 cols stack/tablet2/desktop3 -->
+      <h5 class="mb-3" style="color:var(--tp-text); font-family:var(--font-mono); font-size:0.85rem;">
+        3.1 — Stack on mobile · 2-col tablet · 3-col desktop
+      </h5>
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="grid-box">col-12 col-md-6 col-lg-4<br><small style="color:var(--tp-muted);">Event Planning</small></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="grid-box">col-12 col-md-6 col-lg-4<br><small style="color:var(--tp-muted);">Analytics</small></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="grid-box">col-12 col-md-6 col-lg-4<br><small style="color:var(--tp-muted);">Reports</small></div>
+        </div>
+      </div>
+
+      <!-- Exercise 4.1: Sidebar col-md-3 + content col-md-9 -->
+      <h5 class="mb-3" style="color:var(--tp-text); font-family:var(--font-mono); font-size:0.85rem;">
+        4.1 — Sidebar (col-md-3) + Content (col-md-9)
+      </h5>
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="grid-box" style="height:100%; min-height:80px;">
+            col-md-3<br><small style="color:var(--tp-muted);">Sidebar</small>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div class="grid-box" style="height:100%;">
+            col-md-9<br><small style="color:var(--tp-muted);">Main Content Area</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 4.2: Four equal columns col-sm-3 -->
+      <h5 class="mb-3" style="color:var(--tp-text); font-family:var(--font-mono); font-size:0.85rem;">
+        4.2 — Four equal columns (col-sm-3)
+      </h5>
+      <div class="row g-3 mb-4">
+        <div class="col-sm-3"><div class="grid-box">Q1</div></div>
+        <div class="col-sm-3"><div class="grid-box">Q2</div></div>
+        <div class="col-sm-3"><div class="grid-box">Q3</div></div>
+        <div class="col-sm-3"><div class="grid-box">Q4</div></div>
+      </div>
+
+      <!-- Exercise 5.1: Centering with justify-content + align-items -->
+      <h5 class="mb-3" style="color:var(--tp-text); font-family:var(--font-mono); font-size:0.85rem;">
+        5.1 — justify-content-center · align-items-center
+      </h5>
+      <div class="row justify-content-center align-items-center g-3 mb-4"
+           style="min-height:100px; background:var(--tp-ink); border-radius:8px; border:1px dashed var(--tp-border);">
+        <div class="col-auto"><div class="grid-box mb-0" style="padding:0.8rem 2rem;">Centered Col</div></div>
+        <div class="col-auto"><div class="grid-box mb-0" style="padding:0.8rem 2rem;">Centered Col</div></div>
+      </div>
+
+      <!-- Exercise 5.2: Column reordering -->
+      <h5 class="mb-3" style="color:var(--tp-text); font-family:var(--font-mono); font-size:0.85rem;">
+        5.2 — Column Reorder: order-md-2 / order-md-1 (flip on desktop)
+      </h5>
+      <div class="row g-3">
+        <div class="col-md-6 order-md-2">
+          <div class="grid-box" style="border-color:var(--tp-rose); color:var(--tp-rose);">
+            DOM: 1st &nbsp;|&nbsp; Desktop: 2nd (order-md-2)
+          </div>
+        </div>
+        <div class="col-md-6 order-md-1">
+          <div class="grid-box" style="border-color:var(--tp-green); color:var(--tp-green);">
+            DOM: 2nd &nbsp;|&nbsp; Desktop: 1st (order-md-1)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISE 7: Typography
+         ================================================================ -->
+    <section id="typography" class="ex-section">
+      <span class="ex-label">Exercise 7 — Typography</span>
+      <h2 class="section-title">Bootstrap Typography</h2>
+      <p class="section-sub">display · lead · text-muted · fw-bold · text-transform</p>
+
+      <!-- Exercise 7.1: Display classes + utilities -->
+      <div class="mb-4">
+        <div class="tp-display-1 display-1 mb-2" style="font-size:3.5rem;">display-1</div>
+        <div class="display-4 mb-2" style="color:var(--tp-white); font-family:var(--font-display);">display-4 Heading</div>
+        <p class="lead" style="color:var(--tp-text);">
+          This is a <strong>.lead</strong> paragraph — larger, lighter text used for introductions.
+        </p>
+        <p class="text-muted">This is <code>.text-muted</code> — subdued secondary text.</p>
+        <p>
+          <span class="fw-bold" style="color:var(--tp-white);">fw-bold</span> &nbsp;
+          <span class="fw-light" style="color:var(--tp-muted);">fw-light</span> &nbsp;
+          <span class="fst-italic" style="color:var(--tp-text);">fst-italic</span> &nbsp;
+          <span class="text-decoration-underline" style="color:var(--tp-accent);">text-decoration-underline</span>
+        </p>
+      </div>
+
+      <!-- Exercise 7.2: text-transform utilities -->
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="grid-box">
+            <span class="text-uppercase" style="color:var(--tp-amber);">.text-uppercase</span><br>
+            <small style="color:var(--tp-muted);">transforms text to UPPERCASE</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="grid-box">
+            <span class="text-lowercase" style="color:var(--tp-green);">.text-lowercase</span><br>
+            <small style="color:var(--tp-muted);">transforms text to lowercase</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="grid-box">
+            <span class="text-capitalize" style="color:var(--tp-rose);">.text-capitalize</span><br>
+            <small style="color:var(--tp-muted);">capitalizes Each Word</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISES 8 & 9: Forms & Buttons
+         ================================================================ -->
+    <section id="forms" class="ex-section">
+      <span class="ex-label">Exercises 8 & 9 — Forms & Buttons</span>
+      <h2 class="section-title">Forms & Buttons</h2>
+      <p class="section-sub">form-control · form-floating · input-group · btn · btn-group</p>
+
+      <div class="row g-5">
+        <!-- Exercise 8.1: Registration form -->
+        <div class="col-lg-6">
+          <h5 style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:1.2rem;">
+            8.1 — Registration Form
+          </h5>
+          <form>
+            <!-- input-group -->
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" class="form-control" placeholder="johndoe" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" placeholder="john@example.com" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" placeholder="••••••••" />
+              </div>
+            </div>
+            <!-- form-check -->
+            <div class="mb-3 form-check">
+              <input class="form-check-input" type="checkbox" id="terms" />
+              <label class="form-check-label" for="terms" style="color:var(--tp-muted); font-size:0.85rem;">
+                I agree to the Terms of Service
+              </label>
+            </div>
+            <div class="mb-3 form-check">
+              <input class="form-check-input" type="radio" name="plan" id="plan1" checked />
+              <label class="form-check-label" for="plan1" style="color:var(--tp-muted); font-size:0.85rem;">Free Plan</label>
+            </div>
+            <div class="mb-3 form-check">
+              <input class="form-check-input" type="radio" name="plan" id="plan2" />
+              <label class="form-check-label" for="plan2" style="color:var(--tp-muted); font-size:0.85rem;">Pro Plan</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Create Account</button>
+          </form>
+        </div>
+
+        <!-- Exercise 8.2: Login with form-floating -->
+        <div class="col-lg-6">
+          <h5 style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:1.2rem;">
+            8.2 — Login with form-floating
+          </h5>
+          <form>
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" />
+              <label for="loginEmail">Email address</label>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="password" class="form-control" id="loginPw" placeholder="Password" />
+              <label for="loginPw">Password</label>
+            </div>
+            <div class="form-floating mb-4">
+              <select class="form-select" id="roleSelect">
+                <option>Admin</option>
+                <option>Editor</option>
+                <option>Viewer</option>
+              </select>
+              <label for="roleSelect">Role</label>
+            </div>
+            <button type="submit" class="btn btn-outline-light w-100 mb-3">Sign In</button>
+            <p class="text-center" style="color:var(--tp-muted); font-size:0.8rem;">
+              Forgot password? <a href="#" style="color:var(--tp-accent);">Reset here</a>
+            </p>
+          </form>
+
+          <!-- Exercise 9.1 & 9.2: Buttons -->
+          <h5 style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; margin-top:2rem; margin-bottom:1rem;">
+            9.1 — Contextual Buttons
+          </h5>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button class="btn btn-primary btn-sm">primary</button>
+            <button class="btn btn-secondary btn-sm">secondary</button>
+            <button class="btn btn-success btn-sm">success</button>
+            <button class="btn btn-danger btn-sm">danger</button>
+            <button class="btn btn-warning btn-sm">warning</button>
+            <button class="btn btn-info btn-sm">info</button>
+            <button class="btn btn-light btn-sm">light</button>
+            <button class="btn btn-dark btn-sm">dark</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button class="btn btn-outline-primary btn-sm">outline-primary</button>
+            <button class="btn btn-outline-success btn-sm">outline-success</button>
+            <button class="btn btn-outline-danger btn-sm">outline-danger</button>
+            <button class="btn btn-outline-warning btn-sm">outline-warning</button>
+          </div>
+
+          <!-- Exercise 9.2: btn-group + checkbox toggles -->
+          <h5 style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.8rem;">
+            9.2 — Button Group & Toggle Checkboxes
+          </h5>
+          <div class="btn-group mb-3" role="group">
+            <button type="button" class="btn btn-outline-light btn-sm">Day</button>
+            <button type="button" class="btn btn-outline-light btn-sm">Week</button>
+            <button type="button" class="btn btn-outline-light btn-sm">Month</button>
+          </div>
+          <div>
+            <div class="btn-group" role="group">
+              <input type="checkbox" class="btn-check" id="tog1" autocomplete="off" />
+              <label class="btn btn-outline-primary btn-sm" for="tog1"><i class="bi bi-bar-chart me-1"></i>Charts</label>
+              <input type="checkbox" class="btn-check" id="tog2" autocomplete="off" checked />
+              <label class="btn btn-outline-primary btn-sm" for="tog2"><i class="bi bi-table me-1"></i>Tables</label>
+              <input type="checkbox" class="btn-check" id="tog3" autocomplete="off" />
+              <label class="btn btn-outline-primary btn-sm" for="tog3"><i class="bi bi-map me-1"></i>Maps</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISE 10.2: Tabs & Pills Navigation
+         ================================================================ -->
+    <section class="ex-section">
+      <span class="ex-label">Exercise 10.2 — Tabs & Pills</span>
+      <h2 class="section-title">Navigation Components</h2>
+      <p class="section-sub">nav-tabs · nav-pills · tab-content · tab-pane</p>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h6 style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.78rem; margin-bottom:1rem;">nav-tabs</h6>
+          <ul class="nav nav-tabs" id="myTabs">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-overview">Overview</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-metrics">Metrics</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-logs">Logs</button></li>
+          </ul>
+          <div class="tab-content" style="background:var(--tp-ink); padding:1.2rem; border:1px solid var(--tp-border); border-top:none; border-radius:0 0 8px 8px;">
+            <div class="tab-pane fade show active" id="tab-overview">
+              <p>System is running normally. All 12 services online. Uptime: 99.97%.</p>
+            </div>
+            <div class="tab-pane fade" id="tab-metrics">
+              <p>CPU: 34% · RAM: 62% · Disk: 41% · Network: 120 Mbps</p>
+            </div>
+            <div class="tab-pane fade" id="tab-logs">
+              <p style="font-family:var(--font-mono); font-size:0.78rem; color:var(--tp-green);">
+                [INFO] 14:22:01 — Health check passed<br>
+                [WARN] 14:19:44 — Memory usage elevated<br>
+                [INFO] 14:15:00 — Backup completed
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <h6 style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.78rem; margin-bottom:1rem;">nav-pills</h6>
+          <ul class="nav nav-pills gap-2" id="myPills">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pill-all">All</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pill-active">Active</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pill-archived">Archived</button></li>
+          </ul>
+          <div class="tab-content mt-3">
+            <div class="tab-pane fade show active" id="pill-all"><p>Showing all 142 records across all categories.</p></div>
+            <div class="tab-pane fade" id="pill-active"><p>89 active records with recent activity in the last 30 days.</p></div>
+            <div class="tab-pane fade" id="pill-archived"><p>53 archived records. Restored on request.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISES 11, 13, 15, 16: Cards, Colors, Borders, Positioning
+         ================================================================ -->
+    <section id="cards" class="ex-section">
+      <span class="ex-label">Exercises 11 · 13 · 15 · 16 — Cards, Colors, Borders, Positioning</span>
+      <h2 class="section-title">Cards & Visual Utilities</h2>
+      <p class="section-sub">card · bg-* · border-* · shadow · rounded · position</p>
+
+      <div class="row g-4">
+
+        <!-- Exercise 11.1: Profile card -->
+        <div class="col-md-4">
+          <p style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.75rem; margin-bottom:0.6rem;">11.1 — Profile Card</p>
+          <div class="profile-card">
+            <!-- card-img-top gradient placeholder -->
+            <div class="card-img-top d-flex align-items-center justify-content-center"
+                 style="height:140px; background:linear-gradient(135deg,#0f1a2e,#1c3a5c);">
+              <!-- Exercise 15.1: rounded-circle + border -->
+              <img src="https://i.pravatar.cc/80?img=12"
+                   alt="Profile photo"
+                   class="rounded-circle border border-3"
+                   style="border-color:var(--tp-accent) !important; width:80px; height:80px; object-fit:cover;" />
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">Priya Nair</h5>
+              <p class="card-text">Senior DevOps Engineer · Bangalore</p>
+              <!-- Exercise 17.2: icon-only buttons -->
+              <div class="d-flex justify-content-center gap-2 mt-3">
+                <button class="btn btn-sm btn-outline-light" title="GitHub"><i class="bi bi-github"></i></button>
+                <button class="btn btn-sm btn-outline-light" title="LinkedIn"><i class="bi bi-linkedin"></i></button>
+                <button class="btn btn-sm btn-outline-light" title="Email"><i class="bi bi-envelope"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise 11.2: Media object layout -->
+        <div class="col-md-4">
+          <p style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.75rem; margin-bottom:0.6rem;">11.2 — Media Object</p>
+          <div class="card h-100">
+            <div class="card-body">
+              <!-- Exercise 6: justify-content-between + align-items-center in card -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.75rem;">Latest Update</span>
+                <span class="badge bg-success">Live</span>
+              </div>
+              <!-- Media object: image left, content right -->
+              <div class="d-flex gap-3 mb-3">
+                <img src="https://i.pravatar.cc/48?img=5" class="rounded-circle flex-shrink-0"
+                     style="width:48px;height:48px;object-fit:cover;" alt="Avatar" />
+                <div>
+                  <h6 style="color:var(--tp-white); margin-bottom:0.2rem;">Arjun Mehta</h6>
+                  <p class="card-text">Deployed v2.4.1 to production. All smoke tests passed.</p>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <img src="https://i.pravatar.cc/48?img=9" class="rounded-circle flex-shrink-0"
+                     style="width:48px;height:48px;object-fit:cover;" alt="Avatar" />
+                <div>
+                  <h6 style="color:var(--tp-white); margin-bottom:0.2rem;">Sneha Rao</h6>
+                  <p class="card-text">Merged PR #482: dark mode toggle for dashboard.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise 15 + 16: Shadows, rounded, positioning -->
+        <div class="col-md-4">
+          <p style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.75rem; margin-bottom:0.6rem;">15 & 16 — Borders, Shadows, Position</p>
+          <!-- Exercise 15.2: shadow-lg + rounded-pill on card -->
+          <div class="card shadow-lg mb-3" style="border-radius:16px;">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <p style="color:var(--tp-muted); font-size:0.78rem; font-family:var(--font-mono); margin-bottom:0.3rem;">Active Projects</p>
+                  <h3 style="color:var(--tp-white); font-family:var(--font-display); font-size:2rem; margin:0;">24</h3>
+                </div>
+                <!-- Exercise 16.2: position-relative + position-absolute badge overlay -->
+                <div class="badge-overlay-wrap">
+                  <div class="rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:48px;height:48px;background:rgba(0,229,255,0.1);">
+                    <i class="bi bi-folder2-open" style="color:var(--tp-accent); font-size:1.3rem;"></i>
+                  </div>
+                  <!-- Absolute badge overlay (Exercise 16.2) -->
+                  <span class="badge bg-success rounded-pill overlay-badge position-absolute top-0 end-0" style="font-size:0.6rem;">+3</span>
+                </div>
+              </div>
+              <!-- rounded-pill badge (Exercise 15.2) -->
+              <span class="badge rounded-pill mt-2" style="background:rgba(0,255,157,0.15); color:var(--tp-green); font-family:var(--font-mono); font-size:0.7rem;">
+                <i class="bi bi-arrow-up-short"></i> 12% this week
+              </span>
+            </div>
+          </div>
+
+          <!-- border utilities (Exercise 15.1) -->
+          <div class="d-flex gap-2 flex-wrap">
+            <div class="border border-primary border-3 rounded p-2" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--tp-muted);">border-primary border-3</div>
+            <div class="border border-warning rounded-pill p-2" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--tp-muted);">border-warning rounded-pill</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 13.1: Background color utilities -->
+      <hr style="border-color:var(--tp-border); margin:2rem 0;" />
+      <p style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.75rem; margin-bottom:0.8rem;">13.1 — Background Contextual Classes</p>
+      <div class="row g-2">
+        <div class="col"><div class="bg-primary text-white text-center py-2 rounded" style="font-size:0.78rem; font-family:var(--font-mono);">bg-primary</div></div>
+        <div class="col"><div class="bg-success text-white text-center py-2 rounded" style="font-size:0.78rem; font-family:var(--font-mono);">bg-success</div></div>
+        <div class="col"><div class="bg-danger text-white text-center py-2 rounded" style="font-size:0.78rem; font-family:var(--font-mono);">bg-danger</div></div>
+        <div class="col"><div class="bg-warning text-dark text-center py-2 rounded" style="font-size:0.78rem; font-family:var(--font-mono);">bg-warning</div></div>
+        <div class="col"><div class="bg-info text-dark text-center py-2 rounded" style="font-size:0.78rem; font-family:var(--font-mono);">bg-info</div></div>
+        <div class="col"><div class="bg-secondary text-white text-center py-2 rounded" style="font-size:0.78rem; font-family:var(--font-mono);">bg-secondary</div></div>
+      </div>
+
+      <!-- Exercise 13.2: bg-gradient bg-dark -->
+      <div class="bg-dark bg-gradient text-white rounded p-3 mt-3 d-flex justify-content-between align-items-center">
+        <span style="font-family:var(--font-mono); font-size:0.82rem;">13.2 — bg-dark + bg-gradient + white text</span>
+        <span class="badge bg-light text-dark" style="font-family:var(--font-mono); font-size:0.7rem;">bg-gradient</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISE 12: Spacing + Pricing Layout
+         ================================================================ -->
+    <section class="ex-section">
+      <span class="ex-label">Exercise 12 — Spacing Utilities + Pricing</span>
+      <h2 class="section-title">Spacing & Pricing</h2>
+      <p class="section-sub">m-* · p-* · mt-* · py-* · mb-*</p>
+
+      <!-- Exercise 12.1: margin/padding demo -->
+      <div class="mb-4">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <div class="m-3 p-3" style="background:var(--tp-card); border:1px dashed var(--tp-border); border-radius:6px; font-family:var(--font-mono); font-size:0.75rem; color:var(--tp-accent);">m-3 p-3</div>
+          <div class="mt-4 p-2" style="background:var(--tp-card); border:1px dashed var(--tp-border); border-radius:6px; font-family:var(--font-mono); font-size:0.75rem; color:var(--tp-green);">mt-4 p-2</div>
+          <div class="py-5 px-3" style="background:var(--tp-card); border:1px dashed var(--tp-border); border-radius:6px; font-family:var(--font-mono); font-size:0.75rem; color:var(--tp-amber);">py-5 px-3</div>
+          <div class="mb-2 pt-3" style="background:var(--tp-card); border:1px dashed var(--tp-border); border-radius:6px; font-family:var(--font-mono); font-size:0.75rem; color:var(--tp-rose);">mb-2 pt-3</div>
+        </div>
+      </div>
+
+      <!-- Exercise 12.2: Pricing section -->
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="pricing-card">
+            <p class="pricing-name">Starter</p>
+            <div class="pricing-price">₹0</div>
+            <p class="pricing-period mb-4">forever free</p>
+            <ul class="list-unstyled mb-4" style="color:var(--tp-muted); font-size:0.85rem; text-align:left;">
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>5 Projects</li>
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>1 GB Storage</li>
+              <li class="py-1"><i class="bi bi-x-circle text-danger me-2"></i>No Analytics</li>
+            </ul>
+            <button class="btn btn-outline-light w-100">Get Started</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="pricing-card featured">
+            <p class="pricing-name">Pro</p>
+            <div class="pricing-price">₹999</div>
+            <p class="pricing-period mb-4">per month</p>
+            <ul class="list-unstyled mb-4" style="color:var(--tp-muted); font-size:0.85rem; text-align:left;">
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>Unlimited Projects</li>
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>100 GB Storage</li>
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>Advanced Analytics</li>
+            </ul>
+            <button class="btn btn-primary w-100">Start Free Trial</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="pricing-card">
+            <p class="pricing-name">Enterprise</p>
+            <div class="pricing-price">Custom</div>
+            <p class="pricing-period mb-4">contact sales</p>
+            <ul class="list-unstyled mb-4" style="color:var(--tp-muted); font-size:0.85rem; text-align:left;">
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>Everything in Pro</li>
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>SSO & Compliance</li>
+              <li class="py-1"><i class="bi bi-check-circle text-success me-2"></i>Dedicated Support</li>
+            </ul>
+            <button class="btn btn-outline-light w-100">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISES 14: Display & Visibility + Sidebar
+         ================================================================ -->
+    <section class="ex-section">
+      <span class="ex-label">Exercise 14 — Display & Visibility</span>
+      <h2 class="section-title">Display Utilities & Responsive Sidebar</h2>
+      <p class="section-sub">d-none · d-md-block · d-lg-flex · responsive sidebar</p>
+
+      <!-- Exercise 14.1: d-none d-md-block d-lg-flex -->
+      <div class="mb-4 p-3" style="background:var(--tp-ink); border:1px dashed var(--tp-border); border-radius:8px;">
+        <div class="d-block d-md-none" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--tp-rose);">
+          📱 Mobile only — d-block d-md-none
+        </div>
+        <div class="d-none d-md-block d-lg-none" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--tp-amber);">
+          📟 Tablet only — d-none d-md-block d-lg-none
+        </div>
+        <div class="d-none d-lg-flex align-items-center gap-2" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--tp-green);">
+          <i class="bi bi-display"></i> Desktop only — d-none d-lg-flex
+        </div>
+      </div>
+
+      <!-- Exercise 14.2: Responsive sidebar -->
+      <div class="row g-3">
+        <!-- Sidebar hidden on mobile (Exercise 14.2) -->
+        <div class="col-md-3 sidebar-hidden-mobile">
+          <div class="sidebar-tp">
+            <p style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:1rem;">Navigation</p>
+            <nav class="nav flex-column">
+              <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+              <a class="nav-link" href="#"><i class="bi bi-bar-chart me-2"></i>Analytics</a>
+              <a class="nav-link" href="#"><i class="bi bi-people me-2"></i>Users</a>
+              <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
+            </nav>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div class="grid-box" style="min-height:160px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem;">
+            <span>Main Content Area</span>
+            <small style="color:var(--tp-muted);">Sidebar is hidden below md breakpoint (Exercise 14.2)</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISES 18: JS Plugins — Modal + Accordion
+         ================================================================ -->
+    <section id="plugins" class="ex-section">
+      <span class="ex-label">Exercise 18 — JavaScript Plugins</span>
+      <h2 class="section-title">Modal & Accordion</h2>
+      <p class="section-sub">data-bs-toggle · modal · accordion · collapse</p>
+
+      <div class="row g-4">
+        <!-- Exercise 18.1: Modal trigger -->
+        <div class="col-md-6">
+          <h6 style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.78rem; margin-bottom:1rem;">18.1 — Modal Popup</h6>
+          <p style="color:var(--tp-muted); font-size:0.88rem; margin-bottom:1rem;">
+            Modal triggered by a button click using <code>data-bs-toggle="modal"</code>.
+          </p>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#alertModal">
+              <i class="bi bi-exclamation-triangle me-1"></i> Alert Modal
+            </button>
+            <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#confirmModal">
+              <i class="bi bi-check2-circle me-1"></i> Confirm Modal
+            </button>
+          </div>
+        </div>
+
+        <!-- Exercise 18.2: Accordion -->
+        <div class="col-md-6">
+          <h6 style="color:var(--tp-accent); font-family:var(--font-mono); font-size:0.78rem; margin-bottom:1rem;">18.2 — Accordion</h6>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc1">
+                  What is Bootstrap 5?
+                </button>
+              </h2>
+              <div id="acc1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Bootstrap 5 is the latest major version of the popular CSS framework.
+                  It drops jQuery dependency and adds improved grid, utilities, and RTL support.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc2">
+                  How do I install Bootstrap 5?
+                </button>
+              </h2>
+              <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Via CDN: add the CSS link and JS bundle script to your HTML.<br>
+                  Via npm: <code>npm install bootstrap@5</code> and import in your JS/Sass entry.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc3">
+                  What is Sass customisation?
+                </button>
+              </h2>
+              <div id="acc3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Override Bootstrap's <code>_variables.scss</code> before importing Bootstrap to
+                  change colours, spacing, border-radius and much more without touching core files.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EXERCISE 19: Sass Customization (code demo)
+         ================================================================ -->
+    <section class="ex-section">
+      <span class="ex-label">Exercise 19 — Sass Customization</span>
+      <h2 class="section-title">Bootstrap + Sass</h2>
+      <p class="section-sub">_variables.scss · npm build · custom theme</p>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <p style="color:var(--tp-muted); font-size:0.85rem; margin-bottom:1rem;">
+            19.1 — Project setup with Sass via npm.<br>
+            19.2 — Override variables before importing Bootstrap.
+          </p>
+          <pre class="sass-block">// _custom.scss (Exercise 19.2)
+
+// 1. Override Bootstrap variables BEFORE import
+$primary:         #00e5ff;
+$secondary:       #6b7394;
+$border-radius:   0.5rem;
+$border-radius-pill: 50rem;
+$font-family-base: 'Lora', serif;
+$body-bg:         #0d0f14;
+$body-color:      #c8d0e7;
+
+// 2. Import Bootstrap source
+@import "~bootstrap/scss/bootstrap";
+
+// 3. Add custom rules after
+.btn-primary {
+  color: #000;
+  font-weight: 700;
+}</pre>
+        </div>
+        <div class="col-md-6">
+          <pre class="sass-block">// package.json (Exercise 19.1)
+{
+  "name": "techpulse-bs5",
+  "scripts": {
+    "build:sass": "sass src/scss/main.scss dist/css/main.css",
+    "watch:sass": "sass --watch src/scss:dist/css"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "sass": "^1.77.0"
+  }
+}
+
+// Directory structure:
+// src/
+//   scss/
+//     _custom.scss  ← your overrides
+//     main.scss     ← imports _custom + bootstrap
+// dist/
+//   css/main.css    ← compiled output</pre>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /container -->
+
+  <!-- ================================================================
+       EXERCISE 16.1: Fixed Footer + Exercise 17.1: Bootstrap Icons social
+       ================================================================ -->
+  <footer class="footer-tp">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <div class="footer-brand mb-1"><i class="bi bi-lightning-charge-fill"></i> TechPulse</div>
+          <p>Bootstrap 5 Exercise Reference · All 19 exercises</p>
+        </div>
+        <div class="col-md-4 text-md-center mb-3 mb-md-0">
+          <!-- Exercise 17.1: Social media icons in footer -->
+          <div class="footer-icons">
+            <a href="#" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="#" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <p style="font-family:var(--font-mono); font-size:0.75rem;">
+            <i class="bi bi-bootstrap-fill me-1" style="color:#7952b3;"></i>
+            Bootstrap 5.3.3 &nbsp;·&nbsp; Exercises 1–19
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODALS (Exercise 18.1)
+       ================================================================ -->
+
+  <!-- Welcome Modal (Hero CTA) -->
+  <div class="modal fade" id="welcomeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-lightning-charge me-2" style="color:var(--tp-accent);"></i>Bootstrap 5 Quick Reference</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>This page covers all 19 Bootstrap 5 exercises:</p>
+          <ul style="font-family:var(--font-mono); font-size:0.8rem; color:var(--tp-muted); line-height:2.2;">
+            <li>Exercises 1–2: Setup & CDN</li>
+            <li>Exercises 3–5: Grid, Columns, Alignment</li>
+            <li>Exercise 6: Flexbox utilities</li>
+            <li>Exercise 7: Typography</li>
+            <li>Exercises 8–9: Forms & Buttons</li>
+            <li>Exercise 10: Navbar, Tabs, Pills</li>
+            <li>Exercises 11–16: Cards, Colors, Spacing, Display, Borders, Positioning</li>
+            <li>Exercise 17: Bootstrap Icons</li>
+            <li>Exercise 18: Modal & Accordion (you're here!)</li>
+            <li>Exercise 19: Sass customization</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Close</button>
+          <a href="#grid" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Start Exploring</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Modal -->
+  <div class="modal fade" id="alertModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="color:var(--tp-rose);">
+            <i class="bi bi-exclamation-triangle me-2"></i>System Alert
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>High memory usage detected on Node 4 (87%). Consider scaling your infrastructure or reviewing active processes.</p>
+          <div class="progress mt-3" style="height:8px;">
+            <div class="progress-bar bg-danger" style="width:87%"></div>
+          </div>
+          <small style="color:var(--tp-muted); font-family:var(--font-mono); font-size:0.75rem;">RAM: 87% of 32 GB</small>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Dismiss</button>
+          <button type="button" class="btn btn-danger btn-sm">Scale Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="color:var(--tp-green);">
+            <i class="bi bi-check2-circle me-2"></i>Confirm Deployment
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>You are about to deploy <strong style="color:var(--tp-white);">v2.5.0-rc1</strong> to <strong style="color:var(--tp-rose);">production</strong>. This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+            <i class="bi bi-rocket me-1"></i>Deploy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercise 2.2: Bootstrap JS bundle (includes Popper) via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

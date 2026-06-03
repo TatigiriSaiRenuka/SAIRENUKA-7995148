@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maplewood Community Event Portal</title>
+
+  <!-- Exercise 1: External stylesheet link -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Exercise 5: Google Font (alternative <link> method) -->
+  <!-- Already imported via @import in styles.css — both methods shown in exercises -->
+
+  <!-- Exercise 1: Internal/embedded styles -->
+  <style>
+    /* Embedded style — body background defined here as demo */
+    /* (overridden by external styles.css specificity for real usage) */
+
+    /* Exercise 2: Formatted rules with consistent indentation & comments */
+
+    /* Style for the hero announcement ribbon */
+    .announcement-ribbon {
+      background-color: #c8860a;
+      color: #2c1a0e;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Style for the scroll-to-top button */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #5c3317;
+      color: #f5f0e8;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(44,26,14,0.3);
+      transition: background 0.2s ease;
+      z-index: 999;
+    }
+
+    .scroll-top:hover {
+      background: #c8860a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement ribbon -->
+  <div class="announcement-ribbon">
+    🌳 Summer Festival registration now open — limited spots remaining
+  </div>
+
+  <!-- ================================================
+       Exercise 3: ID selector — #mainHeader
+       Exercise 4: Gradient background via styles.css
+       ================================================ -->
+  <header id="mainHeader">
+    <!-- Exercise 1: Inline style — red heading demo -->
+    <p style="color: #ff6b6b; font-family: 'DM Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem;">
+      ↑ This text uses an inline style (Exercise 1 demo)
+    </p>
+
+    <h1>Maplewood Community<br>Event Portal</h1>
+    <p class="portal-tagline">Connecting neighbors, building community</p>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-number">48</span>
+        <span class="stat-label">Events This Month</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">3.2k</span>
+        <span class="stat-label">Registered Members</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">12</span>
+        <span class="stat-label">Neighbourhoods</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">94%</span>
+        <span class="stat-label">Satisfaction Rate</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================
+       Exercise 6: Nav with list-style-type: none
+       Link pseudo-classes: :link :visited :hover :active
+       ================================================ -->
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#admin-table">Admin</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#bulletin">Bulletin</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#box-demo">Box Model</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ================================================
+         Exercise 3 & 8: .eventCard class + box model
+         ================================================ -->
+    <section id="events">
+      <div class="section-header">Upcoming Community Events</div>
+      <div class="section-body">
+        <p class="section-desc mb-2">
+          Join your neighbours for these handpicked events happening across Maplewood.
+          New events are added every Friday morning.
+        </p>
+
+        <!-- Exercise 10: Responsive grid (Flexbox/Grid bonus) -->
+        <div class="events-grid">
+
+          <!-- Exercise 3: .eventCard class selector -->
+          <div class="eventCard">
+            <span class="tag">Music</span>
+            <h3>Summer Jazz in the Park</h3>
+            <p>Live jazz performances by the Maplewood Quartet. Bring a blanket and enjoy an evening under the stars at Riverside Green.</p>
+            <p class="event-date">📅 Sat, July 12 · 6:00 PM — 9:00 PM</p>
+            <a href="#" class="cta-button">Register Now</a>
+          </div>
+
+          <div class="eventCard">
+            <span class="tag">Workshop</span>
+            <h3>Urban Composting 101</h3>
+            <p>Learn the basics of composting in small spaces. Experts from the city's Green Initiative team will guide you step-by-step.</p>
+            <p class="event-date">📅 Sun, July 13 · 10:00 AM — 12:00 PM</p>
+            <a href="#" class="cta-button">Register Now</a>
+          </div>
+
+          <div class="eventCard">
+            <span class="tag">Health</span>
+            <h3>Morning Yoga at Cedar Square</h3>
+            <p>Free outdoor yoga sessions for all skill levels. Mats provided. Arrive 10 minutes early for warm-up stretches.</p>
+            <p class="event-date">📅 Every Tue & Thu · 7:30 AM</p>
+            <a href="#" class="cta-button">Join Session</a>
+          </div>
+
+          <div class="eventCard">
+            <span class="tag">Family</span>
+            <h3>Kids' Art Mural Day</h3>
+            <p>Children ages 5–14 paint a section of the community mural on Oak Street. All supplies provided by the Arts Council.</p>
+            <p class="event-date">📅 Sat, July 19 · 9:00 AM — 3:00 PM</p>
+            <a href="#" class="cta-button">Sign Up</a>
+          </div>
+
+          <div class="eventCard">
+            <span class="tag">Food</span>
+            <h3>Farmers Market Opening Day</h3>
+            <p>The seasonal market returns with 40+ local vendors. Fresh produce, artisan baked goods, handmade crafts and live folk music.</p>
+            <p class="event-date">📅 Sat, July 26 · 8:00 AM — 2:00 PM</p>
+            <a href="#" class="cta-button">Learn More</a>
+          </div>
+
+          <div class="eventCard">
+            <span class="tag">Civic</span>
+            <h3>Town Hall: Infrastructure Q&A</h3>
+            <p>Meet with councillors and city planners to discuss the upcoming road and bridge renovation schedule for the east district.</p>
+            <p class="event-date">📅 Wed, July 30 · 7:00 PM — 9:00 PM</p>
+            <a href="#" class="cta-button">Attend</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         Exercise 7: Table Styling
+         border-collapse, zebra rows, nth-child(even)
+         ================================================ -->
+    <section id="admin-table">
+      <div class="section-header">Admin — Events Overview Table</div>
+      <div class="section-body">
+        <p class="section-desc mb-2">
+          Full listing of registered events with capacity and status. Table uses
+          <code>border-collapse: collapse</code>, zebra striping via <code>tr:nth-child(even)</code>,
+          and <code>text-align: center</code>.
+        </p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Event Name</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Capacity</th>
+                <th>Registered</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Summer Jazz in the Park</td>
+                <td>Jul 12</td>
+                <td>Riverside Green</td>
+                <td>200</td>
+                <td>147</td>
+                <td><span class="status-badge status-open">Open</span></td>
+              </tr>
+              <tr>
+                <td>Urban Composting 101</td>
+                <td>Jul 13</td>
+                <td>Community Hall B</td>
+                <td>30</td>
+                <td>30</td>
+                <td><span class="status-badge status-full">Full</span></td>
+              </tr>
+              <tr>
+                <td>Morning Yoga Sessions</td>
+                <td>Ongoing</td>
+                <td>Cedar Square</td>
+                <td>40</td>
+                <td>22</td>
+                <td><span class="status-badge status-open">Open</span></td>
+              </tr>
+              <tr>
+                <td>Kids' Art Mural Day</td>
+                <td>Jul 19</td>
+                <td>Oak Street Wall</td>
+                <td>50</td>
+                <td>43</td>
+                <td><span class="status-badge status-soon">Closing Soon</span></td>
+              </tr>
+              <tr>
+                <td>Farmers Market Opening</td>
+                <td>Jul 26</td>
+                <td>Market Square</td>
+                <td>500</td>
+                <td>201</td>
+                <td><span class="status-badge status-open">Open</span></td>
+              </tr>
+              <tr>
+                <td>Town Hall Q&A</td>
+                <td>Jul 30</td>
+                <td>City Council Room</td>
+                <td>80</td>
+                <td>78</td>
+                <td><span class="status-badge status-soon">Closing Soon</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         Exercise 8: Box model + Form with outline
+         visibility: hidden vs display: none demo
+         ================================================ -->
+    <section id="box-demo">
+      <div class="section-header">Exercise 8 — Box Model & Visibility Demo</div>
+      <div class="section-body">
+        <div class="flex-responsive mb-2">
+          <div style="border: 3px solid #8b4513; padding: 20px; margin: 10px; background: rgba(200,134,10,0.08); border-radius:4px; flex:1; min-width:200px;">
+            <strong style="font-family:'DM Mono',monospace; font-size:0.8rem; color:#5c3317;">BORDER</strong>
+            <div style="padding: 15px; background: rgba(200,134,10,0.12); margin-top:10px; border-radius:3px;">
+              <strong style="font-family:'DM Mono',monospace; font-size:0.75rem; color:#5c3317;">PADDING</strong>
+              <div style="background: #fffdf8; padding: 10px; margin-top:8px; border-radius:2px; text-align:center; font-family:'DM Mono',monospace; font-size:0.8rem;">
+                CONTENT
+              </div>
+            </div>
+          </div>
+          <div style="flex:2; min-width:250px;">
+            <h3 style="margin-bottom:1rem;">Visibility: hidden vs display: none</h3>
+            <p style="margin-bottom:0.8rem;">Box 1 is <code>visibility: hidden</code> — space is preserved:</p>
+            <div style="border: 1px dashed rgba(92,51,23,0.3); padding:0.5rem; margin-bottom:0.8rem; border-radius:3px;">
+              <span style="background:#c8860a; color:#fff; padding:0.3rem 0.8rem; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.8rem;">Visible Box</span>
+              <span class="hidden-visibility" style="background:#8b4513; color:#fff; padding:0.3rem 0.8rem; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.8rem;">Hidden (visibility)</span>
+              <span style="background:#c8860a; color:#fff; padding:0.3rem 0.8rem; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.8rem;">After</span>
+            </div>
+            <p style="margin-bottom:0.8rem;">Box 2 is <code>display: none</code> — no space taken:</p>
+            <div style="border: 1px dashed rgba(92,51,23,0.3); padding:0.5rem; border-radius:3px;">
+              <span style="background:#c8860a; color:#fff; padding:0.3rem 0.8rem; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.8rem;">Visible Box</span>
+              <span class="hidden-display" style="background:#8b4513; color:#fff; padding:0.3rem 0.8rem; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.8rem;">Display None</span>
+              <span style="background:#c8860a; color:#fff; padding:0.3rem 0.8rem; border-radius:3px; font-family:'DM Mono',monospace; font-size:0.8rem;">After</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         Exercise 8: Form with outline on focus
+         ================================================ -->
+    <section id="register">
+      <div class="section-header">Register for an Event</div>
+      <div class="section-body">
+        <div class="register-form">
+          <h2 style="margin-bottom:1.5rem;">Event Registration Form</h2>
+          <p class="section-desc mb-2">Fields highlight with an <strong>outline</strong> on focus (Exercise 8).</p>
+
+          <div class="flex-responsive">
+            <div class="form-group" style="flex:1; min-width:200px;">
+              <label for="fullname">Full Name</label>
+              <input type="text" id="fullname" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group" style="flex:1; min-width:200px;">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="jane@example.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="event-select">Choose Event</label>
+            <select id="event-select">
+              <option value="">— Select an event —</option>
+              <option>Summer Jazz in the Park</option>
+              <option>Morning Yoga Sessions</option>
+              <option>Kids' Art Mural Day</option>
+              <option>Farmers Market Opening</option>
+              <option>Town Hall Q&amp;A</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Special Requirements</label>
+            <textarea id="notes" rows="3" placeholder="Dietary restrictions, accessibility needs..."></textarea>
+          </div>
+
+          <button class="cta-button" type="button" onclick="alert('Registration submitted! Check your email for confirmation.')">
+            Submit Registration
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         Exercise 9: Multi-column text layout
+         column-count, column-gap, column-rule
+         ================================================ -->
+    <section id="bulletin">
+      <div class="section-header">Community Bulletin — Exercise 9: Multi-Column Layout</div>
+      <div class="section-body">
+        <div class="bulletin-content">
+          <h4>Neighbourhood Watch Update</h4>
+          <p>
+            The Maplewood Neighbourhood Watch Association held its quarterly meeting last Tuesday
+            at the Community Centre on Elm Avenue. Over 60 residents attended to discuss recent
+            developments in local safety initiatives and review the summer patrol schedule.
+          </p>
+          <p>
+            Constable Renata Holloway from the 14th Division presented updated crime statistics
+            showing a 12% reduction in property incidents compared to the same period last year.
+            She credited the success to the new street-lighting programme and the expanded
+            volunteer patrol network.
+          </p>
+
+          <h4>Parks Renovation Progress</h4>
+          <p>
+            Cedar Square Park is entering the second phase of its multi-year renovation. New
+            accessible pathways have been completed along the north perimeter, and the restored
+            fountain is expected to be operational by the end of July. Community members who
+            participated in the design consultations last autumn will see many of their suggestions
+            reflected in the final layout.
+          </p>
+          <p>
+            The City's Parks and Recreation Department has confirmed that the skate area will be
+            resurfaced during the last two weeks of August. Temporary closures will be posted on
+            the city website and this portal at least 72 hours in advance.
+          </p>
+
+          <h4>Local Business Spotlight</h4>
+          <p>
+            Three new businesses have opened their doors on the Maplewood high street this season:
+            a zero-waste grocery cooperative, an independent bookshop specialising in local history,
+            and a ceramics studio offering weekly drop-in classes for adults and children alike.
+            The Business Improvement Area is hosting a welcome reception on August 3rd.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         Exercise 6: Styled link list with list properties
+         ================================================ -->
+    <section id="resources">
+      <div class="section-header">Community Resources</div>
+      <div class="section-body">
+        <p class="section-desc mb-2">
+          Useful links for Maplewood residents. Styled using <code>list-style-type</code>,
+          <code>list-style-position</code>, and link pseudo-classes.
+        </p>
+        <ul class="resource-list">
+          <li><a href="#">City of Maplewood — Official Website</a></li>
+          <li><a href="#">Parks &amp; Recreation Schedule</a></li>
+          <li><a href="#">Public Library Events Calendar</a></li>
+          <li><a href="#">Community Grant Application Portal</a></li>
+          <li><a href="#">Emergency Preparedness Guide</a></li>
+          <li><a href="#">Volunteer Opportunities Board</a></li>
+        </ul>
+        <a href="#" class="cta-button mt-1">View All Resources</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================
+       Exercise 11 note block
+       ================================================ -->
+  <div style="max-width:1200px; margin: 0 auto 2rem; padding: 0 2rem;">
+    <div style="background: #2c1a0e; color: #d4a96a; padding: 1.5rem 2rem; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 0.8rem; line-height: 1.8; border-left: 4px solid #c8860a;">
+      <strong style="font-size:0.9rem; display:block; margin-bottom:0.8rem;">// Exercise 11 — DevTools Testing Checklist</strong>
+      ✓ Open Chrome DevTools (F12) → Elements tab to inspect box model of .eventCard<br>
+      ✓ Use Device Toolbar (Ctrl+Shift+M) to simulate iPhone SE, iPad, and Desktop<br>
+      ✓ Live-edit CSS values in the Styles panel to test layout changes<br>
+      ✓ Network tab → reload → confirm styles.css loads with status 200<br>
+      ✓ Check Console for any CSS errors or missing font imports<br>
+      ✓ Resize window to trigger @media (max-width: 768px) and watch nav stack vertically
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Maplewood Community Event Portal &nbsp;·&nbsp;
+      <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="#">Accessibility</a> &nbsp;·&nbsp;
+      <a href="#">Contact Us</a>
+    </p>
+    <p style="margin-top:0.5rem; opacity:0.4;">
+      CSS3 Exercises 1–11 · Local Community Event Portal Theme
+    </p>
+  </footer>
+
+  <!-- Scroll to top button -->
+  <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Scroll to top">↑</button>
+
+</body>
+</html>

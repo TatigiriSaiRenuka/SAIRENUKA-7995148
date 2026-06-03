@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CivicPulse — Community Event Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== CSS VARIABLES & RESET ===== */
+    :root {
+      --bg:        #0e1117;
+      --surface:   #161b27;
+      --card:      #1d2435;
+      --border:    #2a3347;
+      --accent:    #f5a623;
+      --accent2:   #3ecfcf;
+      --danger:    #e84545;
+      --text:      #e8eaf0;
+      --muted:     #7a8099;
+      --radius:    12px;
+      --font-head: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --trans:     0.25s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; transition: opacity var(--trans); }
+    a:hover { opacity: 0.8; }
+    img { display: block; max-width: 100%; }
+    h1,h2,h3 { font-family: var(--font-head); line-height: 1.2; }
+
+    /* ===== HERO GRAIN OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.35;
+    }
+
+    /* ===== NAVIGATION ===== */
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(14,17,23,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-head); font-size: 1.5rem; color: var(--accent); letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; transition: color var(--trans); }
+    .nav-links a:hover { color: var(--accent); opacity: 1; }
+    .nav-help { font-size: 0.8rem; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 99px; color: var(--muted); transition: all var(--trans); }
+    .nav-help:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+
+    /* ===== HERO / HOME ===== */
+    /* Main */
+    #home {
+      min-height: 85vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    #home::after {
+      content: '';
+      position: absolute; top: -120px; right: -80px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
+    .hero-h1 { font-size: clamp(2.8rem, 6vw, 5rem); max-width: 800px; color: #fff; }
+    .hero-h1 em { color: var(--accent); font-style: italic; }
+    .hero-sub { color: var(--muted); max-width: 520px; margin-top: 1.2rem; font-size: 1.05rem; }
+    .btn { display: inline-block; padding: 0.75rem 2rem; border-radius: 99px; font-weight: 600; cursor: pointer; transition: all var(--trans); border: none; font-family: var(--font-body); font-size: 0.95rem; }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: #ffb84d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.3); opacity: 1; color:#000; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+
+    /* ===== WELCOME BANNER (Task 3) ===== */
+    #welcomeBanner {
+      background: linear-gradient(135deg, #1a2a6c 0%, #1b4f72 60%, #0e3d55 100%);
+      border: 1px solid rgba(62,207,207,0.3);
+      border-radius: var(--radius);
+      padding: 1.2rem 2rem;
+      margin: 0 2.5rem 2rem;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    #welcomeBanner .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--accent2); display:flex;align-items:center;justify-content:center;font-weight:700;color:#000;flex-shrink:0; }
+    #welcomeBanner p { color: #cde; font-size: 0.95rem; }
+    .highlight { background: rgba(245,166,35,0.18); border-radius: 4px; padding: 0 4px; color: var(--accent); }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section { padding: 5rem 2.5rem; }
+    .section-label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.6rem; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); color: #fff; margin-bottom: 0.6rem; }
+    .section-desc { color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0 2.5rem; }
+
+    /* ===== EVENTS SECTION ===== */
+    #events { background: var(--surface); }
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .event-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+    .event-card-img { width: 100%; height: 160px; object-fit: cover; background: var(--border); }
+    .event-card-body { padding: 1.2rem; }
+    .event-tag { font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    .event-card h3 { font-family: var(--font-head); font-size: 1.2rem; color: #fff; margin-bottom: 0.4rem; }
+    .event-card p { color: var(--muted); font-size: 0.88rem; }
+    .event-meta { display: flex; gap: 1rem; margin-top: 0.8rem; font-size: 0.8rem; color: var(--muted); }
+    .event-meta span { display:flex;align-items:center;gap:4px; }
+
+    /* ===== IMAGE GALLERY TABLE (Task 4) ===== */
+    #gallery { background: var(--bg); }
+    .gallery-table { width: 100%; border-collapse: separate; border-spacing: 12px; }
+    .gallery-table td { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; overflow: hidden; text-align: center; vertical-align: top; }
+    .gallery-img { width: 100%; height: 160px; object-fit: cover; cursor: pointer; transition: transform 0.3s ease; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(135deg, var(--border), var(--card)); display: flex; align-items:center;justify-content:center; font-size:3rem; }
+    .gallery-caption { font-size: 0.8rem; color: var(--muted); padding: 0.6rem 0.8rem 0.8rem; }
+
+    /* Lightbox */
+    #lightbox { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:1rem; }
+    #lightbox.open { display:flex; }
+    #lightbox img { max-width: 80vw; max-height: 75vh; border-radius: var(--radius); border: 2px solid var(--border); }
+    #lightbox-close { position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;opacity:0.7; }
+    #lightbox-close:hover { opacity:1; }
+
+    /* ===== REGISTRATION FORM (Task 5) ===== */
+    #register { background: var(--surface); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 720px; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    input, select, textarea {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: var(--font-body); font-size: 0.95rem;
+      padding: 0.75rem 1rem; width: 100%; transition: border-color var(--trans), box-shadow var(--trans);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,166,35,0.12); }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    textarea { resize: vertical; min-height: 120px; }
+    select option { background: var(--card); }
+    .char-count { font-size: 0.75rem; color: var(--muted); text-align: right; }
+    output { display: block; margin-top: 1rem; padding: 0.9rem 1.2rem; background: rgba(62,207,207,0.1); border: 1px solid var(--accent2); border-radius: 8px; color: var(--accent2); font-size: 0.9rem; display:none; }
+    output.show { display: block; }
+
+    /* ===== FEEDBACK (Task 6) ===== */
+    #feedback { background: var(--bg); }
+    .feedback-inner { max-width: 720px; }
+    .phone-error { font-size: 0.78rem; color: var(--danger); margin-top: 0.3rem; display:none; }
+    .fee-display { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; margin-top: 0.5rem; font-size: 0.9rem; color: var(--accent); display:none; }
+
+    /* ===== VIDEO SECTION (Task 7) ===== */
+    #video-section { background: var(--surface); }
+    .video-wrap { max-width: 780px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); position: relative; }
+    .video-wrap video { width: 100%; display: block; background: #000; }
+    .video-ready { margin-top: 0.8rem; font-size: 0.85rem; color: var(--accent2); display:none; }
+    .video-ready.show { display: block; }
+
+    /* ===== PREFERENCES (Task 8) ===== */
+    #preferences { background: var(--bg); }
+    .pref-box { max-width: 480px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .pref-box select { margin: 1rem 0; }
+    .pref-status { font-size: 0.85rem; color: var(--accent2); margin-top: 0.5rem; min-height: 1.4rem; }
+
+    /* ===== GEOLOCATION (Task 9) ===== */
+    #geo { background: var(--surface); }
+    .geo-box { max-width: 520px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .geo-result { margin-top: 1.2rem; font-size: 0.9rem; line-height: 1.8; color: var(--muted); min-height: 2rem; }
+    .geo-result strong { color: var(--accent); }
+    .geo-error { color: var(--danger); }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg); text-align: center; padding: 6rem 2.5rem; }
+    #contact h2 { font-size: 2.5rem; color: #fff; margin-bottom: 0.8rem; }
+    #contact p { color: var(--muted); margin-bottom: 2rem; }
+
+    /* ===== FOOTER ===== */
+    /* Footer */
+    footer {
+      padding: 2rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      color: var(--muted); font-size: 0.82rem;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); opacity:1; }
+
+    /* ===== DEBUG PANEL (Task 10) ===== */
+    #debug-panel {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200;
+      background: rgba(14,17,23,0.95); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.2rem; width: 300px;
+      font-size: 0.78rem; backdrop-filter: blur(10px); box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    #debug-panel h4 { color: var(--accent); margin-bottom: 0.6rem; font-family: monospace; letter-spacing:1px; font-size:0.75rem; }
+    #debug-log { color: var(--muted); font-family: monospace; max-height: 120px; overflow-y: auto; line-height: 1.6; }
+    #debug-log .log-info { color: var(--accent2); }
+    #debug-log .log-event { color: var(--accent); }
+    #debug-log .log-error { color: var(--danger); }
+    .debug-toggle { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 201; }
+    #debug-panel.hidden { display: none; }
+
+    /* ===== UTILITIES ===== */
+    .mt1 { margin-top: 0.5rem; }
+    .mt2 { margin-top: 1rem; }
+    .flex-gap { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      nav { padding: 1rem; }
+      .section { padding: 3rem 1.2rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      #welcomeBanner { margin: 0 1.2rem 1.5rem; }
+      .divider { margin: 0 1.2rem; }
+      .gallery-table { border-spacing: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav>
+  <span class="nav-logo">Civic<span>Pulse</span></span>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#register">Register</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- External help link (Task 2) -->
+  <a href="help.html" target="_blank" class="nav-help">Help ↗</a>
+</nav>
+
+<!-- Welcome Banner (Task 3) -->
+<div id="welcomeBanner">
+  <div class="avatar">R</div>
+  <p>
+    Welcome back, <strong>Resident</strong>! 
+    You have <span class="highlight">3 upcoming events</span> this week. 
+    <span style="color: #e84545; font-weight: bold;">⚡ Special Offer:</span>
+    <span style="color: var(--danger); font-weight: bold; display:inline;">
+      Register before Sunday for a free community tote bag!
+    </span>
+  </p>
+</div>
+
+<!-- ===================== MAIN ===================== -->
+<main>
+
+  <!-- Section: Home / Hero -->
+  <section id="home">
+    <p class="hero-tag">📍 Your City · Your Community</p>
+    <h1 class="hero-h1">Stay connected to what <em>matters most</em> around you.</h1>
+    <p class="hero-sub">Browse local events, register in seconds, and discover services happening right in your neighbourhood.</p>
+    <div class="hero-actions">
+      <a href="#events" class="btn btn-primary">Explore Events</a>
+      <a href="#register" class="btn btn-outline">Register Now</a>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== EVENTS SECTION ===================== -->
+  <section id="events" class="section">
+    <p class="section-label">What's On</p>
+    <h2 class="section-title">Upcoming Events</h2>
+    <p class="section-desc">Browse community events happening near you. From cultural fairs to city council meetings — there's something for everyone.</p>
+
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-card-img" style="background:linear-gradient(135deg,#1a3a4c,#0e5a6c);display:flex;align-items:center;justify-content:center;font-size:3rem;">🎪</div>
+        <div class="event-card-body">
+          <p class="event-tag">Cultural</p>
+          <h3>Summer Street Fair</h3>
+          <p>Live music, local food stalls, and artisan crafts along Main Street.</p>
+          <div class="event-meta">
+            <span>📅 Jun 15, 2025</span>
+            <span>📍 Main Street</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-img" style="background:linear-gradient(135deg,#2d1b4e,#4a2070);display:flex;align-items:center;justify-content:center;font-size:3rem;">🌱</div>
+        <div class="event-card-body">
+          <p class="event-tag">Environment</p>
+          <h3>Green City Workshop</h3>
+          <p>Learn urban gardening, composting, and sustainable living tips.</p>
+          <div class="event-meta">
+            <span>📅 Jun 22, 2025</span>
+            <span>📍 Community Hall</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-img" style="background:linear-gradient(135deg,#1a3a1a,#2d6a2d);display:flex;align-items:center;justify-content:center;font-size:3rem;">🏛️</div>
+        <div class="event-card-body">
+          <p class="event-tag">Council</p>
+          <h3>Town Hall Meeting</h3>
+          <p>Engage with city councillors on the 2025 budget and infrastructure plans.</p>
+          <div class="event-meta">
+            <span>📅 Jul 3, 2025</span>
+            <span>📍 City Hall</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== IMAGE GALLERY TABLE (Task 4) ===================== -->
+  <section id="gallery" class="section">
+    <p class="section-label">Memories</p>
+    <h2 class="section-title">Past Event Gallery</h2>
+    <p class="section-desc">A glimpse into the vibrant community moments we've shared. <strong>Double-click</strong> any image to enlarge it.</p>
+
+    <table class="gallery-table" aria-label="Community Event Gallery">
+      <caption style="display:none">Community Event Photo Gallery — Past Events</caption>
+      <tr>
+        <td>
+          <div class="gallery-img" title="Annual Food Festival 2024" ondblclick="openLightbox(this,'Annual Food Festival 2024')" style="background:linear-gradient(135deg,#4a2000,#8b4513);">🍜</div>
+          <p class="gallery-caption">Annual Food Festival 2024</p>
+        </td>
+        <td>
+          <div class="gallery-img" title="Youth Sports Day 2024" ondblclick="openLightbox(this,'Youth Sports Day 2024')" style="background:linear-gradient(135deg,#003366,#0055aa);">⚽</div>
+          <p class="gallery-caption">Youth Sports Day 2024</p>
+        </td>
+        <td>
+          <div class="gallery-img" title="Winter Arts Exhibition 2024" ondblclick="openLightbox(this,'Winter Arts Exhibition 2024')" style="background:linear-gradient(135deg,#2c0a4a,#5a0ea0);">🎨</div>
+          <p class="gallery-caption">Winter Arts Exhibition 2024</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="gallery-img" title="Neighbourhood Clean-up Drive" ondblclick="openLightbox(this,'Neighbourhood Clean-up Drive')" style="background:linear-gradient(135deg,#0a3d0a,#1a6b1a);">🌿</div>
+          <p class="gallery-caption">Neighbourhood Clean-up Drive</p>
+        </td>
+        <td>
+          <div class="gallery-img" title="Diwali Celebration Night" ondblclick="openLightbox(this,'Diwali Celebration Night')" style="background:linear-gradient(135deg,#4a2800,#c47800);">🪔</div>
+          <p class="gallery-caption">Diwali Celebration Night</p>
+        </td>
+        <td>
+          <div class="gallery-img" title="Community Marathon 2024" ondblclick="openLightbox(this,'Community Marathon 2024')" style="background:linear-gradient(135deg,#1a0a3d,#3d0a6b);">🏃</div>
+          <p class="gallery-caption">Community Marathon 2024</p>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Lightbox (Task 4 / Task 6 double-click) -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div id="lightbox-content" style="font-size:8rem;"></div>
+    <p id="lightbox-caption" style="color:var(--muted);font-size:0.9rem;"></p>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ===================== REGISTRATION FORM (Task 5) ===================== -->
+  <section id="register" class="section">
+    <p class="section-label">Join In</p>
+    <h2 class="section-title">Event Registration</h2>
+    <p class="section-desc">Sign up for an upcoming event. Fields marked <span style="color:var(--danger)">*</span> are required.</p>
+
+    <form id="regForm" onsubmit="handleRegSubmit(event)" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="regName">Full Name <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="regName" name="name" placeholder="e.g. Priya Sharma" required autofocus/>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address <span style="color:var(--danger)">*</span></label>
+          <input type="email" id="regEmail" name="email" placeholder="you@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="regDate">Preferred Date <span style="color:var(--danger)">*</span></label>
+          <input type="date" id="regDate" name="date" required/>
+        </div>
+        <div class="form-group">
+          <label for="regEvent">Event Type <span style="color:var(--danger)">*</span></label>
+          <select id="regEvent" name="eventType" required onchange="savePreference(this.value)">
+            <option value="">— Select an event —</option>
+            <option value="cultural">Cultural Festival</option>
+            <option value="environment">Environment Workshop</option>
+            <option value="council">Town Hall Meeting</option>
+            <option value="sports">Sports Day</option>
+            <option value="arts">Arts Exhibition</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="regMessage">Message / Special Requirements</label>
+          <textarea id="regMessage" name="message" placeholder="Any dietary requirements, accessibility needs, or questions…" rows="4"></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" onclick="confirmRegistration()">Register for Event</button>
+        </div>
+      </div>
+      <output id="regOutput" for="regForm"></output>
+    </form>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== FEEDBACK SECTION (Task 6) ===================== -->
+  <section id="feedback" class="section">
+    <p class="section-label">Your Voice</p>
+    <h2 class="section-title">Event Feedback</h2>
+    <p class="section-desc">Help us improve future events with your valuable feedback.</p>
+
+    <div class="feedback-inner">
+      <!-- Phone with onblur validation -->
+      <div class="form-group mt2" style="max-width:340px;">
+        <label for="fbPhone">Phone Number (for updates)</label>
+        <input type="tel" id="fbPhone" placeholder="+91 9876543210" onblur="validatePhone(this)"/>
+        <p class="phone-error" id="phoneError">⚠ Please enter a valid phone number (10–13 digits).</p>
+      </div>
+
+      <!-- Dropdown with onchange fee display -->
+      <div class="form-group mt2" style="max-width:340px;">
+        <label for="fbEvent">Select Event</label>
+        <select id="fbEvent" onchange="showFee(this)">
+          <option value="">— Choose event —</option>
+          <option value="cultural" data-fee="Free">Cultural Festival</option>
+          <option value="environment" data-fee="₹50">Environment Workshop</option>
+          <option value="council" data-fee="Free">Town Hall Meeting</option>
+          <option value="sports" data-fee="₹100">Sports Day</option>
+          <option value="arts" data-fee="₹75">Arts Exhibition</option>
+        </select>
+        <div class="fee-display" id="feeDisplay"></div>
+      </div>
+
+      <!-- Feedback textarea with keyup character count -->
+      <div class="form-group mt2">
+        <label for="fbText">Your Feedback <span style="color:var(--muted)">(max 300 chars)</span></label>
+        <textarea id="fbText" maxlength="300" placeholder="Share your experience…" onkeyup="countChars(this)"></textarea>
+        <p class="char-count"><span id="charCount">0</span> / 300 characters</p>
+      </div>
+
+      <!-- Submit with onclick confirmation -->
+      <div class="flex-gap mt2">
+        <button class="btn btn-primary" onclick="submitFeedback()">Submit Feedback</button>
+        <button class="btn btn-outline" ondblclick="clearFeedback()">Double-click to Clear</button>
+      </div>
+      <p id="fbConfirm" style="color:var(--accent2);margin-top:1rem;display:none;font-size:0.9rem;"></p>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== VIDEO SECTION (Task 7) ===================== -->
+  <section id="video-section" class="section">
+    <p class="section-label">Event Promo</p>
+    <h2 class="section-title">Watch Our City Come Alive</h2>
+    <p class="section-desc">A short promo showcasing the best moments from our community events.</p>
+
+    <div class="video-wrap">
+      <!-- Using a royalty-free sample video -->
+      <video
+        id="promoVideo"
+        controls
+        preload="metadata"
+        poster=""
+        oncanplay="videoReady()"
+        style="background:#111;"
+      >
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+        <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg"/>
+        Your browser does not support the HTML5 video element.
+      </video>
+    </div>
+    <p class="video-ready" id="videoReadyMsg">✅ Video is ready to play!</p>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== PREFERENCES (Task 8) ===================== -->
+  <section id="preferences" class="section">
+    <p class="section-label">Personalise</p>
+    <h2 class="section-title">Your Preferences</h2>
+    <p class="section-desc">We remember your preferred event type so you don't have to pick again next time.</p>
+
+    <div class="pref-box">
+      <div class="form-group">
+        <label for="prefEvent">Preferred Event Type</label>
+        <select id="prefEvent" onchange="savePreference(this.value)">
+          <option value="">— Select preference —</option>
+          <option value="cultural">Cultural Festival</option>
+          <option value="environment">Environment Workshop</option>
+          <option value="council">Town Hall Meeting</option>
+          <option value="sports">Sports Day</option>
+          <option value="arts">Arts Exhibition</option>
+        </select>
+      </div>
+      <p class="pref-status" id="prefStatus"></p>
+      <div class="flex-gap mt2">
+        <button class="btn btn-outline" onclick="clearPreferences()">🗑 Clear Preferences</button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== GEOLOCATION (Task 9) ===================== -->
+  <section id="geo" class="section">
+    <p class="section-label">Near You</p>
+    <h2 class="section-title">Find Nearby Events</h2>
+    <p class="section-desc">Allow location access to discover community events closest to you.</p>
+
+    <div class="geo-box">
+      <button class="btn btn-primary" onclick="findNearbyEvents()">📍 Find Nearby Events</button>
+      <div class="geo-result" id="geoResult"></div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2>Questions? We're here.</h2>
+    <p>Reach out to the City Events Office for help with registrations or special accommodations.</p>
+    <div class="flex-gap" style="justify-content:center;">
+      <a href="mailto:events@citycouncil.gov" class="btn btn-primary">Email Us</a>
+      <a href="tel:+911234567890" class="btn btn-outline">📞 Call Us</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div>
+    <strong style="color:var(--accent)">CivicPulse</strong> — Your Community, Connected.
+  </div>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="help.html" target="_blank">Help</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div>&copy; 2025 City Council. All rights reserved.</div>
+</footer>
+
+<!-- ===================== DEBUG PANEL (Task 10) ===================== -->
+<div id="debug-panel">
+  <h4>🛠 DevTools Console</h4>
+  <div id="debug-log"></div>
+  <button class="btn btn-outline" style="margin-top:0.6rem;font-size:0.75rem;padding:0.3rem 0.8rem;" onclick="clearDebugLog()">Clear Log</button>
+  <button class="btn btn-outline" style="margin-top:0.6rem;font-size:0.75rem;padding:0.3rem 0.8rem;" onclick="toggleDebug()">Hide</button>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  // ===== DEBUG LOGGER =====
+  function dbg(msg, type='info') {
+    const log = document.getElementById('debug-log');
+    const time = new Date().toLocaleTimeString();
+    const el = document.createElement('div');
+    el.className = `log-${type}`;
+    el.textContent = `[${time}] ${msg}`;
+    log.prepend(el);
+    // Also log to real console
+    console.log(`[CivicPulse][${type}] ${msg}`);
+  }
+  function clearDebugLog() { document.getElementById('debug-log').innerHTML = ''; }
+  function toggleDebug() {
+    const panel = document.getElementById('debug-panel');
+    panel.classList.toggle('hidden');
+  }
+
+  // ===== PAGE LOAD BREAKPOINT / INIT =====
+  window.addEventListener('DOMContentLoaded', () => {
+    dbg('Page loaded — DOM ready', 'info');
+    loadPreference();       // Task 8: restore preference on reload
+    setTodayAsMinDate();    // Set min date for registration
+    dbg('Preferences loaded from localStorage', 'info');
+  });
+
+  function setTodayAsMinDate() {
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('regDate');
+    if (dateInput) dateInput.min = today;
+  }
+
+  // ===== TASK 5 & 6: REGISTRATION FORM =====
+  function handleRegSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const date = document.getElementById('regDate').value;
+    const event = document.getElementById('regEvent').value;
+    if (!name || !email || !date || !event) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    const out = document.getElementById('regOutput');
+    out.textContent = `✅ Registration confirmed for ${name}! You've signed up for the ${event} event on ${date}. A confirmation will be sent to ${email}.`;
+    out.classList.add('show');
+    dbg(`Registration submitted: ${name} → ${event}`, 'event');
+  }
+
+  function confirmRegistration() {
+    dbg('Register button clicked', 'event');
+  }
+
+  // ===== TASK 6: PHONE VALIDATION (onblur) =====
+  function validatePhone(input) {
+    const val = input.value.replace(/\s|\-|\+/g,'');
+    const err = document.getElementById('phoneError');
+    if (val.length > 0 && !/^\d{10,13}$/.test(val)) {
+      err.style.display = 'block';
+      input.style.borderColor = 'var(--danger)';
+      dbg('Phone validation failed', 'error');
+    } else {
+      err.style.display = 'none';
+      input.style.borderColor = '';
+      if (val.length > 0) dbg('Phone validated ✓', 'info');
+    }
+  }
+
+  // ===== TASK 6: EVENT FEE (onchange) =====
+  function showFee(select) {
+    const opt = select.options[select.selectedIndex];
+    const fee = opt.dataset.fee;
+    const display = document.getElementById('feeDisplay');
+    if (fee) {
+      display.textContent = `💰 Event fee: ${fee}`;
+      display.style.display = 'block';
+      dbg(`Event selected: ${opt.text} — Fee: ${fee}`, 'event');
+    } else {
+      display.style.display = 'none';
+    }
+  }
+
+  // ===== TASK 6: CHARACTER COUNT (onkeyup) =====
+  function countChars(textarea) {
+    const count = textarea.value.length;
+    document.getElementById('charCount').textContent = count;
+    dbg(`Feedback chars: ${count}`, 'info');
+  }
+
+  // ===== TASK 6: SUBMIT FEEDBACK (onclick) =====
+  function submitFeedback() {
+    const text = document.getElementById('fbText').value.trim();
+    const confirm = document.getElementById('fbConfirm');
+    if (!text) { alert('Please enter your feedback before submitting.'); return; }
+    confirm.textContent = '🎉 Thank you for your feedback! Your response has been recorded.';
+    confirm.style.display = 'block';
+    dbg('Feedback submitted ✓', 'event');
+  }
+
+  // ===== TASK 6: CLEAR FEEDBACK (ondblclick) =====
+  function clearFeedback() {
+    document.getElementById('fbText').value = '';
+    document.getElementById('charCount').textContent = '0';
+    document.getElementById('fbConfirm').style.display = 'none';
+    document.getElementById('fbPhone').value = '';
+    document.getElementById('feeDisplay').style.display = 'none';
+    dbg('Feedback form cleared', 'info');
+  }
+
+  // ===== TASK 4 & 6: GALLERY LIGHTBOX (ondblclick) =====
+  function openLightbox(el, caption) {
+    const lb = document.getElementById('lightbox');
+    const content = document.getElementById('lightbox-content');
+    const cap = document.getElementById('lightbox-caption');
+    content.textContent = el.textContent;
+    content.style.fontSize = '12rem';
+    cap.textContent = caption;
+    lb.classList.add('open');
+    dbg(`Gallery image enlarged: ${caption}`, 'event');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  // ===== TASK 7: VIDEO READY (oncanplay) =====
+  function videoReady() {
+    const msg = document.getElementById('videoReadyMsg');
+    msg.classList.add('show');
+    dbg('Video: canplay event fired — ready to stream', 'info');
+  }
+
+  // ===== TASK 7: ONBEFOREUNLOAD WARNING =====
+  let formDirty = false;
+  document.getElementById('regForm').addEventListener('input', () => { formDirty = true; });
+  window.addEventListener('beforeunload', (e) => {
+    if (formDirty) {
+      e.preventDefault();
+      e.returnValue = 'You have unsaved registration data. Are you sure you want to leave?';
+      dbg('beforeunload triggered — unsaved form data', 'error');
+    }
+  });
+  document.getElementById('regForm').addEventListener('submit', () => { formDirty = false; });
+
+  // ===== TASK 8: LOCALSTORAGE PREFERENCES =====
+  function savePreference(value) {
+    if (!value) return;
+    localStorage.setItem('preferredEvent', value);
+    sessionStorage.setItem('currentSession_event', value);
+    const status = document.getElementById('prefStatus');
+    if (status) {
+      status.textContent = `✅ Preference saved: "${value}"`;
+    }
+    // Also sync the reg form dropdown
+    const regEvent = document.getElementById('regEvent');
+    if (regEvent) regEvent.value = value;
+    dbg(`Preference saved: ${value}`, 'info');
+  }
+
+  function loadPreference() {
+    const saved = localStorage.getItem('preferredEvent');
+    if (saved) {
+      const prefSel = document.getElementById('prefEvent');
+      const regSel = document.getElementById('regEvent');
+      if (prefSel) prefSel.value = saved;
+      if (regSel) regSel.value = saved;
+      const status = document.getElementById('prefStatus');
+      if (status) status.textContent = `🔄 Restored preference: "${saved}"`;
+      dbg(`Preference restored from localStorage: ${saved}`, 'info');
+    }
+  }
+
+  function clearPreferences() {
+    localStorage.clear();
+    sessionStorage.clear();
+    const prefSel = document.getElementById('prefEvent');
+    const regSel = document.getElementById('regEvent');
+    if (prefSel) prefSel.value = '';
+    if (regSel) regSel.value = '';
+    const status = document.getElementById('prefStatus');
+    if (status) status.textContent = '🗑 All preferences cleared.';
+    dbg('localStorage & sessionStorage cleared', 'event');
+  }
+
+  // ===== TASK 9: GEOLOCATION =====
+  function findNearbyEvents() {
+    const result = document.getElementById('geoResult');
+    result.innerHTML = '<span style="color:var(--muted)">🔍 Locating you…</span>';
+    dbg('Geolocation requested', 'info');
+
+    if (!navigator.geolocation) {
+      result.innerHTML = '<span class="geo-error">❌ Geolocation is not supported by your browser.</span>';
+      dbg('Geolocation not supported', 'error');
+      return;
+    }
+
+    const options = {
+      enableHighAccuracy: true,   // Task 9: high accuracy
+      timeout: 10000,             // 10 second timeout
+      maximumAge: 0               // no cached position
+    };
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(5);
+        const lon = pos.coords.longitude.toFixed(5);
+        const acc = Math.round(pos.coords.accuracy);
+        result.innerHTML = `
+          <strong>📍 Your Location</strong><br/>
+          Latitude: <strong>${lat}</strong><br/>
+          Longitude: <strong>${lon}</strong><br/>
+          Accuracy: <strong>±${acc} m</strong><br/><br/>
+          <span style="color:var(--accent2)">🎪 Nearest Event: <strong>Summer Street Fair</strong> — 1.2 km away</span><br/>
+          <span style="color:var(--accent2)">🌱 Also nearby: <strong>Green City Workshop</strong> — 2.8 km away</span>
+        `;
+        dbg(`Location acquired: ${lat}, ${lon} ±${acc}m`, 'info');
+      },
+      (err) => {
+        // Task 9: Error handling
+        let msg;
+        switch (err.code) {
+          case err.PERMISSION_DENIED:
+            msg = '🚫 Location access denied. Please allow location permission in your browser settings.';
+            dbg('Geolocation: PERMISSION_DENIED', 'error'); break;
+          case err.POSITION_UNAVAILABLE:
+            msg = '📡 Location information is unavailable at this time.';
+            dbg('Geolocation: POSITION_UNAVAILABLE', 'error'); break;
+          case err.TIMEOUT:
+            msg = '⏱ Location request timed out. Please try again.';
+            dbg('Geolocation: TIMEOUT', 'error'); break;
+          default:
+            msg = '❓ An unknown error occurred.';
+            dbg('Geolocation: Unknown error', 'error');
+        }
+        result.innerHTML = `<span class="geo-error">${msg}</span>`;
+      },
+      options
+    );
+  }
+
+  // ===== TASK 10: KEYBOARD EVENT CAPTURE =====
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'F12') {
+      dbg('F12 pressed — DevTools toggling', 'event');
+    }
+    if (e.ctrlKey && e.key === 'd') {
+      e.preventDefault();
+      toggleDebug();
+    }
+  });
+
+  dbg('CivicPulse scripts initialised ✓', 'info');
+</script>
+</body>
+</html>
